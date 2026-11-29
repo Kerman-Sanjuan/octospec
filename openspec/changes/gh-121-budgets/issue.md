@@ -30,6 +30,14 @@ session a human notices; in a Kubernetes Job nobody does until the invoice.
 - A run under budget is unaffected.
 - `octospec doctor` prints the effective budgets.
 
+## Grill
+
+- The policy lives in `.octospec/budget.json`, not `.octospec.yaml` as the story said: one format for every policy file in `.octospec/`, and the deviation is written down in the change design.
+- Five numbers per stage, with conservative defaults: 45 minutes, 250 000 tokens, 25 files, 800 diff lines, 12 tasks.
+- The check runs between tasks, never mid-task: a run that stops always stops at a boundary and leaves a branch the next run can continue.
+- Tokens come from the agent's own report; when it cannot report them the answer is `unknown` and it does not block, because blocking on a number we do not have stops every quiet agent.
+- The tool kills nothing: the wrapper reads `--plan` and kills the job, and exit 6 is the sentence that tells it to.
+
 ## Out of scope
 
 - Cost in currency.

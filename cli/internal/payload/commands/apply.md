@@ -33,9 +33,19 @@ Load the `openspec-apply-change` skill and follow it.
    ```
 
    Exit 6 means the allowance is gone. Commit the task you just finished, stop in a state the next run
-   can continue from, and write `--outcome stalled --reason budget_exhausted` in step 8. Never push
+   can continue from, and write `--outcome stalled --reason budget_exhausted` in step 9. Never push
    past the limit to "finish what I started": that is how a 25-file change becomes a 300-file one.
-8. Leave the record of what happened:
+
+8. Keep `openspec/changes/<change>/coverage.md` current: one line per requirement of the change,
+   pointing at the thing that proves it.
+
+   ```
+   - <requirement title, exactly as in the spec> -> <test name or script>
+   ```
+
+   A requirement with no line, or a line pointing at a test you renamed an hour ago, is a requirement
+   nobody can prove. G9 warns, and the review will ask.
+9. Leave the record of what happened:
 
    ```
    octospec result write --stage apply --issue <issue> --change <change> --outcome ok
